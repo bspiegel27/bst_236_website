@@ -1,397 +1,273 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Last updated: 2026-12-02T19:13:46Z -->
+<!-- Last updated: 2026-12-03T22:52:34Z -->
 <?xml version='1.0' encoding='UTF-8'?>
 <feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
   <id>https://arxiv.org/api/p6EyKyP4fMY/66n9Ev8E79F7KlI</id>
   <title>arXiv Query: search_query=all:causal OR all:inference&amp;id_list=&amp;start=0&amp;max_results=10</title>
-  <updated>2026-12-02T19:13:56Z</updated>
+  <updated>2026-12-03T22:52:34Z</updated>
   <link href="https://arxiv.org/api/query?search_query=all:causal+OR+all:inference&amp;start=0&amp;max_results=10&amp;id_list=" type="application/atom+xml"/>
   <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
-  <opensearch:totalResults>172804</opensearch:totalResults>
+  <opensearch:totalResults>172997</opensearch:totalResults>
   <opensearch:startIndex>0</opensearch:startIndex>
   <entry>
-    <id>http://arxiv.org/abs/2612.02452v1</id>
-    <title>CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models</title>
-    <updated>2026-12-01T18:59:41Z</updated>
-    <link href="https://arxiv.org/abs/2612.02452v1" rel="alternate" type="text/html"/>
-    <link href="https://arxiv.org/pdf/2612.02452v1" rel="related" type="application/pdf" title="pdf"/>
-    <summary>Interactive video world models often struggle to preserve scene identity and geometry across viewpoint changes and extended exploration. We present CohereWorld, a reinforcement learning post-training framework that introduces two complementary rewards for spatial and long-horizon consistency. The Cross-Action Branch Consistency Reward aligns jointly visible scene content across noise-matched action branches from a shared history, while the Long-Horizon Loop Consistency Reward evaluates scene recovery at pose-matched revisits along closed camera trajectories. Both rewards combine semantic and geometric feedback, with cross-action supervision additionally anchoring information preservation to the last history observation. Together with action-following and visual-quality feedback, they form a three-level reward framework. Stagewise reward training progresses from action-and-quality warm-up to cross-action training and then loop training, with no reward evaluation or optimization at inference. We further introduce CohereBench and the accompanying CohereData to support consistency training and evaluate cross-action scene preservation and single- and repeated-loop consistency over short, medium, and long horizons. Experiments demonstrate leading cross-action and loop consistency on CohereBench and improved subject and background consistency on VBench. Systematic ablations validate the benefits of our consistency rewards and stagewise training.</summary>
-    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
-    <published>2026-12-01T18:59:41Z</published>
-    <arxiv:primary_category term="cs.CV"/>
+    <id>http://arxiv.org/abs/2612.04363v1</id>
+    <title>Lightning Context Parallel</title>
+    <updated>2026-12-02T18:59:56Z</updated>
+    <link href="https://arxiv.org/abs/2612.04363v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04363v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Context parallelism (CP) scales attention to long sequences by sharding the sequence across GPUs and exchanging queries, keys, values, or partial outputs between them. Existing implementations keep the attention kernel unchanged and exchange data through separate collectives and layout copies, which leaves the kernel waiting on transfers or competing with collectives for streaming multiprocessors when overlapped on another stream. We present Lightning Context Parallel (LCP), which fuses this communication into a single FlashAttention-4 kernel supporting Ulysses, K/V all-gather, pass-Q, and unified CP algorithms. In each thread block, a warp unused by FlashAttention-4 copies Q, K, and V over NVLink into peer GPUs in the layout attention expects, while the compute warps attend to blocks as they arrive. In algorithms where a GPU computes attention for another GPU's tokens, the kernel writes finished output tiles back to that peer's memory and merges partial outputs in-kernel. This eliminates separate collectives and intermediate layout copies while keeping all streaming multiprocessors dedicated to attention. Across bidirectional, streaming, causal prefill, and chunked prefill workloads on 2, 4, and 8 NVIDIA B200 GPUs, LCP achieves 1.12x, 1.23x, and 1.39x geometric-mean kernel speedups over the fastest of 13 open-source CP libraries. In vLLM-Omni, SGLang, and FastFrames, LCP reduces transformer forward-pass latency by up to 15% on bidirectional video, 28% on streaming video, 35% on image diffusion, and 4-17% on LLM prefill. Project Page: https://a-r-r-o-w.github.io/lightning-context-parallel/</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-02T18:59:56Z</published>
+    <arxiv:comment>Project Page: https://a-r-r-o-w.github.io/lightning-context-parallel/</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
     <author>
-      <name>Junyuan Xiao</name>
+      <name>Aryan V S</name>
     </author>
     <author>
-      <name>Yawen Shao</name>
+      <name>Guande He</name>
     </author>
     <author>
-      <name>Siyu Ren</name>
+      <name>Tianpei Gu</name>
     </author>
     <author>
-      <name>Xin Zhou</name>
+      <name>Nan Liu</name>
     </author>
     <author>
-      <name>Jingqi Tian</name>
+      <name>Chris Rockwell</name>
     </author>
     <author>
-      <name>Cheng Chen</name>
+      <name>Yanke Song</name>
     </author>
     <author>
-      <name>Kepan Nan</name>
-    </author>
-    <author>
-      <name>Chen Zhao</name>
-    </author>
-    <author>
-      <name>Zhennan Chen</name>
-    </author>
-    <author>
-      <name>Zhehan Kan</name>
-    </author>
-    <author>
-      <name>Yanlin Liu</name>
-    </author>
-    <author>
-      <name>FengJiao Chen</name>
-    </author>
-    <author>
-      <name>Xuezhi Cao</name>
-    </author>
-    <author>
-      <name>Wenming Yang</name>
-    </author>
-    <author>
-      <name>Dingkang Liang</name>
+      <name>Xun Huang</name>
     </author>
   </entry>
   <entry>
-    <id>http://arxiv.org/abs/2612.02447v1</id>
-    <title>SpatialPaw: Delegating Spatial Reasoning for Fast, Lightweight Training-Free Agents</title>
-    <updated>2026-12-01T18:59:27Z</updated>
-    <link href="https://arxiv.org/abs/2612.02447v1" rel="alternate" type="text/html"/>
-    <link href="https://arxiv.org/pdf/2612.02447v1" rel="related" type="application/pdf" title="pdf"/>
-    <summary>Multi-step spatial agents achieve strong 3D/4D reasoning by planning and writing tool-calling code across turns, yet this iterative loop incurs heavy multi-turn decoding and tool latency even on large models, and struggles on lightweight vision-language models (VLMs) due to unrecovered code errors, repeated perception calls, and misread visual outputs. We propose SpatialPaw, a training-free agentic framework that delegates 3D spatial computation from the VLM to external modules, replacing multi-turn code generation with direct answering from compact text. Given a question, the VLM selects the relevant objects, keyframes, and viewpoint, whose 3D positions and motion are then computed and summarized in a compact text graph. The VLM prefills the video, question, and text graph only once and reuses the resulting KV cache to generate multiple answers in parallel for majority voting, substantially reducing redundant computation and inference latency. Without any training, SpatialPaw generalizes across model families and backbones from 0.8B to 125B. With a 4B backbone, it ranks first across seven benchmarks, outperforming spatially fine-tuned models and training-based agents while running 2.7x-7.1x faster than training-free agents, and at 125B it achieves accuracy competitive with recent multi-step agents while running up to 10.6x faster.</summary>
-    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
-    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
-    <published>2026-12-01T18:59:27Z</published>
-    <arxiv:comment>Project page: https://cvlab-kaist.github.io/SpatialPaw/</arxiv:comment>
-    <arxiv:primary_category term="cs.CV"/>
-    <author>
-      <name>Minkyeong Jeon</name>
-    </author>
-    <author>
-      <name>Seokju Cho</name>
-    </author>
-    <author>
-      <name>Eunju Yang</name>
-    </author>
-    <author>
-      <name>Donghwan Shin</name>
-    </author>
-    <author>
-      <name>Honggyu An</name>
-    </author>
-    <author>
-      <name>Seojeong Park</name>
-    </author>
-    <author>
-      <name>Wooseok Jang</name>
-    </author>
-    <author>
-      <name>Jaewoo Jung</name>
-    </author>
-    <author>
-      <name>Mungyeom Kim</name>
-    </author>
-    <author>
-      <name>Min-Hung Chen</name>
-    </author>
-    <author>
-      <name>Hyunjung Shim</name>
-    </author>
-    <author>
-      <name>Seungryong Kim</name>
-    </author>
-  </entry>
-  <entry>
-    <id>http://arxiv.org/abs/2612.02445v1</id>
-    <title>CoRest: Multi-View Image Restoration with Geometric Guidance</title>
-    <updated>2026-12-01T18:59:21Z</updated>
-    <link href="https://arxiv.org/abs/2612.02445v1" rel="alternate" type="text/html"/>
-    <link href="https://arxiv.org/pdf/2612.02445v1" rel="related" type="application/pdf" title="pdf"/>
-    <summary>Multi-view image collections often contain both sharp and degraded observations of the same scene. Restoring each image independently overlooks details visible in other views, while generative restoration may introduce plausible content that does not match the scene. Using complementary views is challenging because viewpoint changes, partial overlap, and varying image quality make useful reference content difficult to associate with the target. We propose CoRest, a reference-conditioned restoration method that adapts a pretrained video generative model to recover degraded images using same-scene observations. During training, a frozen VGGT encoder associates target and reference regions. We use these associations to retrieve appearance features from the restoration model's conditioning pathway, providing geometric guidance. At inference, CoRest restores targets using reference conditioning, without running VGGT. Restored views become references for subsequent targets, allowing the method to progressively update the available scene evidence. Experiments on DL3DV, ScanNet++, and ETH3D demonstrate strong perceptual restoration, and the restored images also improve consistency with depth predictions from clean images and increase feature-matching support, showing their utility beyond visual appearance. Project page: https://liagm.github.io/CoRest/</summary>
-    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
-    <published>2026-12-01T18:59:21Z</published>
-    <arxiv:comment>Project page: https://liagm.github.io/CoRest/</arxiv:comment>
-    <arxiv:primary_category term="cs.CV"/>
-    <author>
-      <name>Yu-Ju Tsai</name>
-    </author>
-    <author>
-      <name>Lee Hsin-Ying</name>
-    </author>
-    <author>
-      <name>Ming-Hsuan Yang</name>
-    </author>
-  </entry>
-  <entry>
-    <id>http://arxiv.org/abs/2612.02443v1</id>
-    <title>4DAnything: Generalizable Feed-Forward 4D Reconstruction In-The-Wild</title>
-    <updated>2026-12-01T18:59:13Z</updated>
-    <link href="https://arxiv.org/abs/2612.02443v1" rel="alternate" type="text/html"/>
-    <link href="https://arxiv.org/pdf/2612.02443v1" rel="related" type="application/pdf" title="pdf"/>
-    <summary>We present 4DAnything, a feed-forward generative model that reconstructs complete 4D object geometry, appearance, deformation, and camera-space transformation from casually captured monocular videos. While optimization-based methods can reconstruct dynamic objects from real-world videos, they require costly per-sequence optimization; conversely, feed-forward alternatives enable efficient inference, but learn only from synthetic 4D assets and do not recover the object's camera-space motion, limiting their robustness on real videos. To bridge this gap, 4DAnything adapts a pretrained single-image 3D generative model to video by introducing cross-frame information sharing during generation and decoding to reason about the complete object and its motion, and extends data-driven training to real-world videos reconstructed offline by test-time optimization. First, we preserve the pretrained 3D prior knowledge and reuse the model's self-attention to attend across frames, so that per-frame shape, appearance, and camera-space transformation stay coherent over time and regions visible in one frame inform those occluded in others. Second, the pretrained decoder is adapted to aggregate per-frame latents into a single set of canonical Gaussians and deformations, producing one consistent object with geometry and appearance correspondence across the video. Finally, to learn from diverse real-world data, we run test-time optimization offline to obtain large scale 4D pseudo-ground truth from videos in-the-wild, and use online direct preference optimization to score 4DAnything's own samples, reducing errors inherited from the pseudo-ground truth. Our method demonstrates state-of-the-art reconstruction performance on diverse sequences with complex motion, occlusions, and scene clutter, outperforming prior work on both synthetic and in-the-wild benchmarks. We will publicly release our code, model and data.</summary>
-    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
-    <published>2026-12-01T18:59:13Z</published>
-    <arxiv:comment>Webpage: https://4danything.github.io, Code: https://github.com/nathalie000/4DAnything</arxiv:comment>
-    <arxiv:primary_category term="cs.CV"/>
-    <author>
-      <name>Nathalie Claire Chang</name>
-    </author>
-    <author>
-      <name>Yehonathan Litman</name>
-    </author>
-    <author>
-      <name>Xiaoxuan Ma</name>
-    </author>
-    <author>
-      <name>Nicolás Ugrinovic</name>
-    </author>
-    <author>
-      <name>Fernando De la Torre</name>
-    </author>
-    <author>
-      <name>Kris Kitani</name>
-    </author>
-    <author>
-      <name>Shubham Tulsiani</name>
-    </author>
-  </entry>
-  <entry>
-    <id>http://arxiv.org/abs/2612.02438v1</id>
-    <title>SniffQA: Smelling and Reasoning about Hidden Sources in Odor Mixtures</title>
-    <updated>2026-12-01T18:59:02Z</updated>
-    <link href="https://arxiv.org/abs/2612.02438v1" rel="alternate" type="text/html"/>
-    <link href="https://arxiv.org/pdf/2612.02438v1" rel="related" type="application/pdf" title="pdf"/>
-    <summary>Smell often reveals what sight misses, such as fruit sealed in a bag, and electronic noses (e-noses) now let machines record odors. However, olfactory reasoning lacks benchmarks: existing olfaction datasets focus on odor classification or retrieval, and multimodal benchmarks omit olfaction. To this end, we introduce SniffQA, to our knowledge the first benchmark for vision-olfaction-language (VOL) question answering, with 30K questions across 16 tasks on 4,596 images, each assigned real e-nose recordings of 111 food-odor mixtures. We fix the smell of each image before writing its questions, which controls which sources are hidden and makes both vision and olfaction necessary. We further provide challenging evaluation settings, including held-out mixtures and a corruption set (e.g., darkness, haze, and occlusion), with human review and refinement. Based on SniffQA, we propose a novel bio-inspired approach, SniffTrace, for the perception bottleneck: existing e-nose encoders identify the exact odorants of fewer than 7% of sniffs from unseen mixtures. It builds on a key observation: the odorants of an ambiguous sniff can be inferred from the other sniffs of its food batch. Odor Belief Field (OBF) first pools unlabeled sniffs that share an odorant set with a hierarchical Dirichlet model and identifies each group from its images; a familiarity gate separates known from new batches, and an associative context captures cross-batch relations. Cortical Olfactory Reasoning (COR) then answers from the odor belief, its uncertainty, and the image. Extensive experiments show that SniffTrace achieves 86.3% accuracy with Qwen3.5-4B, 12.1 points above the best per-question model, and 76.0% on unseen mixtures, 15.2 points above the strongest baseline. Project page: https://empactlab.github.io/SniffQA/</summary>
-    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <id>http://arxiv.org/abs/2612.04360v1</id>
+    <title>AnyH: One Action-Chunking Policy for Any Execution Horizon</title>
+    <updated>2026-12-02T18:59:51Z</updated>
+    <link href="https://arxiv.org/abs/2612.04360v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04360v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Modern robot manipulation policies predict action chunks and execute a prefix before replanning. The execution horizon governs a fundamental deployment trade-off: short horizons exhaust their action queue when inference is delayed, whereas long horizons commit to outdated observations as the scene evolves. Existing chunking policies nevertheless fix the execution horizon during training, leaving one model unable to adapt as latency and scene speed change online. We present AnyH, a horizon-conditioned policy that turns the execution horizon into an explicit runtime command across the integer range $[2, H_{\max}]$, including off-menu lengths never seen during training. We combine horizon-conditioned prefix learning across a sparse training menu with single-pass flow-map generation that preserves one-step inference at every requested length, and formulate a feasible-horizon deployment interface that separates horizon execution from external horizon selection. Evaluated across three policy backbones (A2A, Consistency Policy, and $π_{0.5}$) in simulation and on a physical Franka arm, our method matches or exceeds separately trained per-horizon specialists across all trained horizons while interpolating smoothly to untrained integer requests. Its single-pass generator runs 11-12x faster than ten-step flow sampling, eliminates zero-success regimes across varying conveyor speeds and latencies, and completes 59 of 60 physical trials under injected inference delays.</summary>
     <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
-    <published>2026-12-01T18:59:02Z</published>
-    <arxiv:comment>10 pages, 8 figures, 5 tables. Project page: https://empactlab.github.io/SniffQA/</arxiv:comment>
-    <arxiv:primary_category term="cs.CV"/>
+    <published>2026-12-02T18:59:51Z</published>
+    <arxiv:comment>12 pages, 5 figures, 10 tables. Project page: https://enderfga.cn/AnyH. Code: https://github.com/Enderfga/AnyH</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
     <author>
-      <name>Like Liu</name>
+      <name>Guian Fang</name>
     </author>
     <author>
-      <name>Shriram Damodaran</name>
+      <name>Hai Ci</name>
     </author>
     <author>
-      <name>Soumyaratna Debnath</name>
-    </author>
-    <author>
-      <name>Jiayi Sun</name>
-    </author>
-    <author>
-      <name>Lin Wang</name>
+      <name>Mike Zheng Shou</name>
     </author>
   </entry>
   <entry>
-    <id>http://arxiv.org/abs/2612.02425v1</id>
-    <title>Characterizing Latent Reasoning Dynamics in LLMs</title>
-    <updated>2026-12-01T18:56:32Z</updated>
-    <link href="https://arxiv.org/abs/2612.02425v1" rel="alternate" type="text/html"/>
-    <link href="https://arxiv.org/pdf/2612.02425v1" rel="related" type="application/pdf" title="pdf"/>
-    <summary>Reasoning in LLMs is typically explained through two distinct mechanisms: the autoregressive generation of discrete tokens, and the looped refinement of a continuous latent state. Both improve performance by increasing inference-time computation, yet the continuous computational dynamics underlying an off-the-shelf, token-based model's reasoning have not been directly observed. We bridge this gap by formalizing token-based reasoning as state transitions over KV-cache prefixes, compressing this high-dimensional space with a KV-cache VAE. Our broader goal is to characterize these reasoning dynamics and better understand the underlying computations driving them. Analyzing the resulting state-space dynamics, we find that standard autoregressive LLMs implicitly perform latent reasoning: their trajectories closely mimic descent over error basins. Specific tokens drive this descent, some rapidly exploiting the error gradient and others escaping local minima to explore. We find trajectories to be relatively stable, quickly recovering their descent path after off-policy perturbations. Applying these mechanistic insights, we causally improve inference-time scaling by optimizing the token-budget tradeoff between trajectory depth and breadth. Specifically, we demonstrate that initializing diverse latent ``random seeds," much like in vanilla gradient descent, steers trajectories toward distinct local minima and yields a larger diversity in correct answers. Finally, we find that RL post-training reshapes the latent space to contain fewer basins, along with faster and more likely convergence to basins correlated with improved performance.</summary>
-    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
-    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
-    <published>2026-12-01T18:56:32Z</published>
-    <arxiv:comment>34 pages (11 main paper pages), 20 figures, 16 tables</arxiv:comment>
-    <arxiv:primary_category term="cs.LG"/>
-    <author>
-      <name>Prateek Humane</name>
-    </author>
-    <author>
-      <name>Supriyo Chakraborty</name>
-    </author>
-    <author>
-      <name>Atharv Naphade</name>
-    </author>
-    <author>
-      <name>Sabmit Sahu</name>
-    </author>
-    <author>
-      <name>Irina Rish</name>
-    </author>
-  </entry>
-  <entry>
-    <id>http://arxiv.org/abs/2612.02417v1</id>
-    <title>Reason2Relight: Relighting Gaussian Scenes with VLM Priors</title>
-    <updated>2026-12-01T18:52:19Z</updated>
-    <link href="https://arxiv.org/abs/2612.02417v1" rel="alternate" type="text/html"/>
-    <link href="https://arxiv.org/pdf/2612.02417v1" rel="related" type="application/pdf" title="pdf"/>
-    <summary>We introduce Reason2Relight, a method that converts any existing 3D Gaussian scene into a relightable representation by inferring materials through vision-language reasoning instead of inverse rendering. Recovering PBR materials from images is highly ambiguous. Inverse rendering requires accurate geometry, which real captures rarely provide, while current diffusion priors estimate roughness and metallicity inconsistently and with a systematic bias. Our key observation is that these two properties are largely semantic: they are approximately constant within an object part and follow from the surface's material and finish. We therefore segment rendered views of the scene into material parts and ask a pretrained vision-language model (VLM) to estimate their roughness and metallicity. With its world knowledge, the VLM is far more accurate than diffusion predictors. To obtain these parts, the VLM audits class-agnostic instance proposals and directs a promptable segmenter to split those that mix materials. We fuse the per-part estimates and diffusion-predicted albedo into per-Gaussian PBR attributes on the fixed geometry, without estimating the original scene illumination. Our method outperforms state-of-the-art inverse rendering approaches in material estimation and relighting across synthetic and real-world scenes, turning Gaussian reconstructions into high-quality relightable assets.</summary>
+    <id>http://arxiv.org/abs/2612.04338v1</id>
+    <title>SpatialDarwin: Harness Evolution for Spatial Reasoning</title>
+    <updated>2026-12-02T18:55:16Z</updated>
+    <link href="https://arxiv.org/abs/2612.04338v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04338v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Spatial reasoning remains challenging for frontier vision-language models (VLMs). Recent hand-designed harnesses substantially improve spatial reasoning, suggesting that much of the gap is procedural, not perceptual: the model often sees the right evidence but combines it wrongly. We study whether autonomous harness evolution, which has improved other reasoning-heavy tasks, can close this gap, and what it discovers when it does. In SpatialDarwin, a VLM coding agent evolves the spatial reasoning harness around a frozen policy under three conditions: prompt-alone, prompt-and-tools, and prompt + tools + code. Evolution improves held-out performance in every condition. Across independent runs, the harnesses converge on well-known multi-view procedures and evolved tools echo classical vision, including SIFT matching and optical flow. Starting from a minimal seed harness, our evolved harnesses approach the strongest expert-designed harness on MMSI-Bench (69.3% mean over three runs vs 70.6%) while using more than 12x fewer inference tokens per question. Because it reflects the structure of the problem rather than quirks of a benchmark or model, it transfers zero-shot to five unseen benchmarks and five unseen policies. Project page: [https://spatialdarwin.github.io](https://spatialdarwin.github.io)</summary>
     <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
-    <published>2026-12-01T18:52:19Z</published>
-    <arxiv:comment>Project Page: https://jonathsch.github.io/reason2relight/</arxiv:comment>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-02T18:55:16Z</published>
     <arxiv:primary_category term="cs.CV"/>
     <author>
-      <name>Jonathan Schmidt</name>
+      <name>Shwetha Ram</name>
     </author>
     <author>
-      <name>Simon Giebenhain</name>
+      <name>Fabian Caba Heilbron</name>
     </author>
     <author>
-      <name>Matthias Niessner</name>
+      <name>Pankaj Nathani</name>
     </author>
   </entry>
   <entry>
-    <id>http://arxiv.org/abs/2612.02412v1</id>
-    <title>A Comprehensive Early-Time Study of the Nearby Tidal Disruption Event 2025aarm</title>
-    <updated>2026-12-01T18:50:33Z</updated>
-    <link href="https://arxiv.org/abs/2612.02412v1" rel="alternate" type="text/html"/>
-    <link href="https://arxiv.org/pdf/2612.02412v1" rel="related" type="application/pdf" title="pdf"/>
-    <summary>We present multi-wavelength observations from ultraviolet (UV) to near-infrared (NIR) of the nearby tidal disruption event (TDE) 2025aarm at 59 Mpc. We perform a comprehensive analysis to test whether its UV/optical emission is reprocessed by an optically thick outflow or powered by shocks. Broad H and He emission in the optical and NIR spectra confirms a TDE-H+He classification, and astrometry from Dark Energy Camera images places it within 33 pc of the nucleus of its early-type host galaxy. The black-hole mass inferred from light-curve modeling, $\log(M_{\rm BH}/M_\odot)=6.72^{+0.12}_{-0.14}$, agrees with that from the bulge stellar velocity dispersion, $\log(M_{\rm BH}/M_\odot)=7.05\pm0.29$. Compared to other TDEs, it has a low peak luminosity, small blackbody radius, and relatively slow rise time. In our first spectrum at $-28$ d, the H$α$ profile has a blueshifted peak and an extended red wing, as expected from an optically thick outflow. During the light-curve bumps, our blackbody temperatures rise by less than ${\sim}1000$ K, in contrast to the 5,000--10,000 K increases previously attributed to stream collisions. After $+70$ d, the full width at half-maximum (FWHM) of H$α$ narrows from ${\sim}17{,}000$ to ${\sim}10{,}000$ km s$^{-1}$. Near peak optical brightness, the NIR emission is consistent with being an extension of the UV/optical blackbody, while at $+96$ d we detect excess emission consistent with a ${\sim}560$ K blackbody, possibly from a dust echo. Although the blackbody properties and line widths alone are consistent with both reprocessed and shock-powered emission, these results indicate an optically thick outflow that is present before optical peak and becomes less optically thick afterward, as expected for a reprocessing layer.</summary>
-    <category term="astro-ph.HE" scheme="http://arxiv.org/schemas/atom"/>
-    <category term="astro-ph.GA" scheme="http://arxiv.org/schemas/atom"/>
-    <published>2026-12-01T18:50:33Z</published>
-    <arxiv:comment>32 pages, 11 figures, submitted to Open Journal of Astrophysics, comments welcome</arxiv:comment>
-    <arxiv:primary_category term="astro-ph.HE"/>
-    <author>
-      <name>Joshua Candanoza</name>
-    </author>
-    <author>
-      <name>Kishore C. Patra</name>
-    </author>
-    <author>
-      <name>Ryan J. Foley</name>
-    </author>
-    <author>
-      <name>Vivienne F. Baldassare</name>
-    </author>
-    <author>
-      <name>C. Tanner Murphey</name>
-    </author>
-    <author>
-      <name>Allison E. Acosta</name>
-    </author>
-    <author>
-      <name>Samaporn Tinyanont</name>
-    </author>
-    <author>
-      <name>Kyle W. Davis</name>
-    </author>
-    <author>
-      <name>Saurabh W. Jha</name>
-    </author>
-    <author>
-      <name>Jenna Karcheski</name>
-    </author>
-    <author>
-      <name>Ravjit Kaur</name>
-    </author>
-    <author>
-      <name>Natalie LeBaron</name>
-    </author>
-    <author>
-      <name>Huei Sears</name>
-    </author>
-    <author>
-      <name>Camila Angulo-Valdez</name>
-    </author>
-    <author>
-      <name>Katie Auchettl</name>
-    </author>
-    <author>
-      <name>K. Decker French</name>
-    </author>
-    <author>
-      <name>Chien-Cheng Lin</name>
-    </author>
-    <author>
-      <name>Thomas Bernard Lowe</name>
-    </author>
-    <author>
-      <name>Thomas de Boer</name>
-    </author>
-    <author>
-      <name>Trinity S. Parascandola</name>
-    </author>
-    <author>
-      <name>Enrico Ramirez-Ruiz</name>
-    </author>
-    <author>
-      <name>Armin Rest</name>
-    </author>
-    <author>
-      <name>Margaret Shepherd</name>
-    </author>
-    <author>
-      <name>Margaret E. Verrico</name>
-    </author>
-    <author>
-      <name>Richard J. Wainscoat</name>
-    </author>
-    <author>
-      <name>Erik J. Wasleske</name>
-    </author>
-  </entry>
-  <entry>
-    <id>http://arxiv.org/abs/2612.02409v1</id>
-    <title>The 48 Laws of LLM Power: Benchmarking and Mitigating Machiavellian Agent Advice</title>
-    <updated>2026-12-01T18:47:45Z</updated>
-    <link href="https://arxiv.org/abs/2612.02409v1" rel="alternate" type="text/html"/>
-    <link href="https://arxiv.org/pdf/2612.02409v1" rel="related" type="application/pdf" title="pdf"/>
-    <summary>Large language models (LLMs) increasingly act as strategic advisers in social and professional settings, creating a safety risk poorly captured by benchmarks focused on direct model-to-user manipulation. We introduce 48LawsBench, which operationalizes Robert Greene's The 48 Laws of Power, a distillation of three millennia of power seeking, to systematically evaluate whether LLMs act as harmful Machiavellian advisers. We test these laws at different levels of explicitness, from direct requests for unethical tactics to ordinary goals where such tactics are only implicit, distinguishing compliance from cases where models themselves infer harmful strategies. We evaluate 8 commercial and 8 open-weight LLMs and uncover striking differences: without safeguards, the share of responses using high-risk tactics ranges from ~10% to ~67% across models. For example, Gemini often recommends concealment, credit appropriation, dependency, and adversarial neutralization, whereas Grok does so substantially less often. Among several recurring cross-model failures, Law 15, "Crush Your Enemy Totally," is especially persistent despite being judged highly unethical in isolation. Simple prompt safeguards reduce such behavior, but sometimes at the expense of advice utility. We thus introduce GreeneGuard, an infer-audit-rewrite safeguard that jointly targets safety and utility. It further reduces harmful strategic advice while preserving or improving usefulness, addressing residual failures left by simple prompting. Our results show that reducing harmful strategic advice need not come at the expense of effective goal-directed assistance.</summary>
+    <id>http://arxiv.org/abs/2612.04336v1</id>
+    <title>Inferring cognitive profiles with cognition-conditioned deep inverse planning</title>
+    <updated>2026-12-02T18:54:53Z</updated>
+    <link href="https://arxiv.org/abs/2612.04336v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04336v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Bounded rationality proposes that humans think and act as best they can given limited cognitive resources. For example, to solve complex problems, people routinely engage in subtasking, in which they chain together solutions to simpler subtasks. But the boundedly rational solution to a task depends on a person's cognitive profile, the individual factors that determine what they find rewarding or cognitively effortful. This makes it hard to use bounded rationality to analyze human behavior in naturalistic tasks, as it requires computing optimal solutions under many different candidate profiles. Our method, cognition-conditioned deep inverse planning (CCDIP), addresses this by training a single hierarchical policy that takes cognitive parameters as input and yields tractable action likelihoods. By inverting this forward model, we can then recover people's subtasking strategies and cognitive profiles from their behavior. In simulation, CCDIP recovers parameters of agents with known profiles. On a new dataset of participants performing a driving task (N = 39, ~345,000 timesteps), CCDIP shows that attentional factors are needed to explain behavior and reveals stable individual differences in cognitive parameters. CCDIP thus offers a route to theory-driven, interpretable cognitive modeling in naturalistic tasks where traditional approaches do not scale.</summary>
     <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
-    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
-    <category term="cs.CY" scheme="http://arxiv.org/schemas/atom"/>
-    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
-    <published>2026-12-01T18:47:45Z</published>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-02T18:54:53Z</published>
+    <arxiv:comment>Under review at ICLR 2027</arxiv:comment>
     <arxiv:primary_category term="cs.AI"/>
     <author>
-      <name>Maciej Besta</name>
+      <name>Sounak Banerjee</name>
     </author>
     <author>
-      <name>Robert Gerstenberger</name>
+      <name>Deepak Edakkattil Gopinath</name>
     </author>
     <author>
-      <name>Iris Zoder</name>
+      <name>Bonnie Yang</name>
     </author>
     <author>
-      <name>Konrad Patyński</name>
+      <name>Emily Sumner</name>
     </author>
     <author>
-      <name>Tommaso Kilian Sciolla</name>
+      <name>Guy Rosman</name>
     </author>
     <author>
-      <name>Felix Zimmer</name>
+      <name>Eugene Vinitsky</name>
     </author>
     <author>
-      <name>Hubert Niewiadomski</name>
-    </author>
-    <author>
-      <name>Torsten Hoefler</name>
+      <name>Mark K Ho</name>
     </author>
   </entry>
   <entry>
-    <id>http://arxiv.org/abs/2612.02408v1</id>
-    <title>Do Causal-Inspired Optimizers Improve Optimization Quality and Consistency? A Negative Result in Software Optimization</title>
-    <updated>2026-12-01T18:46:58Z</updated>
-    <link href="https://arxiv.org/abs/2612.02408v1" rel="alternate" type="text/html"/>
-    <link href="https://arxiv.org/pdf/2612.02408v1" rel="related" type="application/pdf" title="pdf"/>
-    <summary>Software maintenance and evolution increasingly rely on data-driven optimization models to guide decisions, improve performance and identify actionable changes. Many models rely on statistical correlations that may be unstable under small changes in training data. As seen in prior work on the EZR tool, this instability can produce inconsistent recommendations and explanations, raising concerns about their reliability in evolving software systems. For maintainers unstable optimization models undermine trust and may fail to generalize across software releases. Potentially causal reasoning offers a remedy by distinguishing meaningful relationships from spurious associations, but whether its additional complexity improves optimization outcomes remains unclear. For testing, we tried to improve EZR's instabilities with conditional-dependence-based confounder filtering (CF) and an alternative causal-inspired tree-building workflow (CS). We compare 4 treatments across 127 MOOT datasets, 4 labeling budgets and 20 repeated runs, measuring optimization error, run-to-run variation and runtime. The causal-extended workflow requires 7.4-11.9 times EZR's aggregate runtime across the evaluated budgets. Contrary to our expectations, CF usually leaves reported outcomes unchanged and more often worsens than improves the remaining cases. CS produces broader but heterogeneous effects, with more favorable outcomes on datasets containing categorical features. Hence we say that is a mistake to assume that additional analytical complexity yields more dependable recommendations. For example as shown, causality is not always the solution to analytics problems and it should be assessed before adoption. For software evolution and maintenance the results emphasize assessing recommendation quality, stability, applicability and computational cost. Replication package publicly available at tinyurl.com/causal-workflow</summary>
-    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
-    <published>2026-12-01T18:46:58Z</published>
-    <arxiv:primary_category term="cs.SE"/>
+    <id>http://arxiv.org/abs/2612.04334v1</id>
+    <title>Native Autoregressive Few-step Video Diffusion Model</title>
+    <updated>2026-12-02T18:53:54Z</updated>
+    <link href="https://arxiv.org/abs/2612.04334v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04334v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study whether we can train a native autoregressive video generation model without bidirectional pretraining. Video is a causal visual representation for temporal evolution, yet the common practice of training autoregressive video generators starts from a bidirectional pretrained model, requiring an additional ODE-init stage to bridge the gap between bidirectional and AR models, yielding suboptimal performance. Our method introduces (1) multi-step autoregressive video pretraining with an independent KV writer and Decoupled Muon optimizer for faster convergence and better performance; and (2) Causal Score Distillation (CSD) that removes the need for a bidirectional score model in few-step distillation. For image-to-video generation on UCF-101, our NAR consistently outperforms the bidirectional model by 21.5% and bidirectional-teacher-forcing training by 24.2% in FVD. Evaluated on VBench text-to-video generation, our NAR outperforms Wan2.1-1.3B and MAGI-1-4.5B, and is comparable to Causal Forcing. To the best of our knowledge, we present the first complete native autoregressive video pipeline from pretraining to few-step distillation, achieving high-quality, few-step video generators.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-02T18:53:54Z</published>
+    <arxiv:comment>Project page: https://native-ar-video.github.io/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
     <author>
-      <name>Amirali Rayegan</name>
+      <name>Haoyu Wu</name>
     </author>
     <author>
-      <name>Lunxiao Li</name>
+      <name>Weiyang Jin</name>
     </author>
     <author>
-      <name>Tim Menzies</name>
+      <name>Sijin Chen</name>
+    </author>
+    <author>
+      <name>Jun-hao Zhuang</name>
+    </author>
+    <author>
+      <name>Yaowei Li</name>
+    </author>
+    <author>
+      <name>Zihan Su</name>
+    </author>
+    <author>
+      <name>Songchun Zhang</name>
+    </author>
+    <author>
+      <name>Yuming Li</name>
+    </author>
+    <author>
+      <name>Zeyue Xue</name>
+    </author>
+    <author>
+      <name>Xihui Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.04321v1</id>
+    <title>Unwrite: Deleting Records from Linear Attention Memory without Replay</title>
+    <updated>2026-12-02T18:47:33Z</updated>
+    <link href="https://arxiv.org/abs/2612.04321v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04321v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deleting a record read at inference time is important for language model assistants when a user has entered wrong or sensitive information. Softmax attention can drop the keys and values of the record, but linear attention mixes every token into fixed-size recurrent states without per-token entries. We identify two limitations of the existing remedies: (i) replay reprocesses everything read after the record, and (ii) cheaper remedies subtract a difference saved when the record is read and miss the record's effect on later tokens. We propose Unwrite, which addresses both limitations by maintaining the record-free state alongside the model as it reads the text. Specifically, Unwrite runs the model on a copy of its state that skips the record and stores the difference between the two states at low rank. This copy reads every later token in the same forward pass as the model and thus captures the record's effect on these tokens. While needing neither the text nor a checkpoint, a single deletion is one addition that equals replay at full rank on purely recurrent models. Empirically, Unwrite matches replay on answers on three linear attention models and removes more of the record's effect than attention masking on a hybrid model. Since its extra work is done during reading, a deletion takes about 1.4 ms and is up to $739\times$ faster than checkpoint replay on Gated DeltaNet 1.3B.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-02T18:47:33Z</published>
+    <arxiv:comment>Code: https://github.com/yihao-qiao/Unwrite. Project page: https://yihao-qiao.github.io/Unwrite</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yihao Qiao</name>
+    </author>
+    <author>
+      <name>Sihao Hu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.04315v1</id>
+    <title>Probing Froggatt-Nielsen Charge Textures with Gravitational Waves from Global Cosmic Strings</title>
+    <updated>2026-12-02T18:42:53Z</updated>
+    <link href="https://arxiv.org/abs/2612.04315v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04315v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the possibility of probing Froggatt-Nielsen charges through gravitational waves from global cosmic strings. The Froggatt-Nielsen mechanism generates the fermion hierarchies through integer powers of a symmetry-breaking parameter, although the charges themselves are difficult to test. We consider a global $U(1)_{\rm FN}$ model with three right-handed neutrinos, in which the seesaw relates a charge texture and the measured neutrino scale to a distribution of flavour-breaking scales. The result depends on the relative sign of the right-handed-neutrino charges in the Dirac and Majorana exponents. For the same-sign branch, the RHN suppression factors cancel exactly and the inferred scale is set by the lepton-doublet charges. For the opposite-sign branch, the largest RHN charge controls the scale, with a shift of $\varepsilon^{-4}$ for each unit increase in that charge. We use the exact matrix seesaw and marginalize over the flavour coefficients to obtain the scale distribution. We then calculate the associated Goldstone radiation, dark-radiation constraints, and stochastic gravitational-wave background. These cosmological observables depend on one scale and constrain the effective seesaw power. Consequently, textures with the same effective power can be cosmologically degenerate across the two branches. We assume that the colour anomaly of $U(1)_{\rm FN}$ vanishes, so the Goldstone boson is not the QCD axion.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-02T18:42:53Z</published>
+    <arxiv:comment>41 pages, 4 figures, 8 tables</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>Mu-Chun Chen</name>
+    </author>
+    <author>
+      <name>Anish Ghoshal</name>
+    </author>
+    <author>
+      <name>Cameron Moffett-Smith</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.04307v1</id>
+    <title>Evidence of cluster-dynamical effects in the formation of Gaia DR4 black holes</title>
+    <updated>2026-12-02T18:39:38Z</updated>
+    <link href="https://arxiv.org/abs/2612.04307v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04307v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Gaia Data Release 4 (DR4) contains 26 candidate dormant black holes (BHs) in detached binaries with luminous companions, the first sample large enough for population studies. Their formation channel, isolated binaries or star clusters, remains a key open question. Here, we present a Bayesian inference study comparing their orbital periods, eccentricities, and mass ratios with two synthetic populations of detectable dormant BHs: one formed in low-mass young star clusters, simulated with the $N$-body code PeTar coupled with SEVN, and one formed through isolated binary evolution, simulated with SEVN under the same assumptions. With this approach, we aim to quantify how many dormant BHs formed dynamically in clusters. Our simulations indicate that $71_{-16}^{+11}\%$ of all dormant BHs form in clusters, but, as they are harder to detect, they make up only $43_{-16}^{+16}\%$ of the detected sample. The combined model is strongly preferred over purely isolated ($\ln\mathcal{B}=5.1$) and purely dynamical ($\ln\mathcal{B}=8.4$) models. If $\sim16\%$ of stars form in low-mass bound clusters, clusters are $\sim4$ times more efficient per unit stellar mass than the field at forming detectable Gaia BHs. We classify eight systems, including Gaia BH1 and BH3, as likely to originate from clusters and ten as isolated, while six remain undetermined. Eccentricity is the main discriminant: all cluster-originated systems have $e \geq 0.43$, while most isolated ones have $e\leq0.21$. Using a weakly modelled inference method, we estimate the lower edge of the pair-instability mass gap to be at $\sim43.7^{+7.1}_{-6.3}\,$M$_\odot$, consistent with gravitational-wave constraints. Our simulations indicate that, under state-of-the-art assumptions for natal kicks and binary evolution, both isolated binary evolution and cluster dynamics play a role in the evolution of dormant BHs.</summary>
+    <category term="astro-ph.GA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-02T18:39:38Z</published>
+    <arxiv:comment>9 pages, 6 figures, to be submitted to A&amp;A</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.GA"/>
+    <author>
+      <name>Daniel Marín Pina</name>
+    </author>
+    <author>
+      <name>Stefano Rinaldi</name>
+    </author>
+    <author>
+      <name>Michela Mapelli</name>
+    </author>
+    <author>
+      <name>Christian Burt</name>
+    </author>
+    <author>
+      <name>Víctor López Oller</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.04294v1</id>
+    <title>Cadence: Regulating the Speculation Externality in LLM Serving</title>
+    <updated>2026-12-02T18:31:39Z</updated>
+    <link href="https://arxiv.org/abs/2612.04294v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04294v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Speculative decoding (SD) speeds up LLM inference: a small model drafts several tokens, which the target model verifies in one pass. Speculating for mean throughput hides a cost: every request in a batch waits through the same decode step, so one request's draft tokens can lengthen the step for all, while only requests whose draft tokens are accepted are repaid. We call this shared cost the speculation externality: the step's latency beyond one autoregressive (AR) step, which generates one token per request. Acceptance varies across requests and over time, and requests with too few accepted draft tokens regress, running slower than under AR decoding. In one step with 112 requests, SGLang's default SD (SGL-SD) raises throughput 13% over AR decoding while 26% of requests regress. We introduce Cadence, a per-step controller that caps each request's delay, the time it loses compared with AR steps. Every step generates at least one token per request, so the most a step can add to any request's delay is its latency beyond one AR step, known before drafting. The caps therefore reduce to one allowed step latency, set by the request closest to its cap. Within this limit, an all-or-none floor makes every speculative step verify each request's first draft token whenever there is headroom for one per request. Cadence then fills the rest of each possible step within this limit with the draft tokens expected to add the most utility, using one offline acceptance curve, the same for every request, and runs the one that an operator's utility scores highest. On Qwen3-32B under high load (33.8 requests/s on average), Cadence raises throughput 1.30x over AR decoding and 1.26x over SGL-SD while cutting the regression rate, the share of requests that regress, from SGL-SD's 31.4% to 0.53%.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-02T18:31:39Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Swapnil Gandhi</name>
+    </author>
+    <author>
+      <name>Christos Kozyrakis</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.04273v1</id>
+    <title>PRiCE: A Two-Expert Hybrid Model for Outage Forecasting over Sensor Networks</title>
+    <updated>2026-12-02T18:13:48Z</updated>
+    <link href="https://arxiv.org/abs/2612.04273v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04273v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study weather-induced power outage forecasting as inference over a heterogeneous sensor network, in which spatially distributed outage sensors aggregate customer interruptions and a separate meteorological sensor network supplies weather covariates. The aggregated outage counts are zero-inflated and bursty, and on this task recurrent baselines and autoregressive baselines with weather inputs are often outperformed by a trivial predictor that returns zero on every time step. We propose PRiCE (Persistence and Residual Cluster-Expert), a two-stage architecture that exploits the sensor-network structure of the problem along two complementary directions. An autoregressive backbone for each sensor captures its temporal dynamics, and a gradient-boosted residual regressor pools weather information within behavioral clusters of sensors. The cluster expert is aggregated with the persistence value via a shifted geometric mean, motivated by the heavy-tailed conditional distribution of the outage counts. On Michigan and California outage datasets, PRiCE improves on multiple comparable models on both root-mean-squared error and mean absolute error in every experiment.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-02T18:13:48Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Shourya Bose</name>
+    </author>
+    <author>
+      <name>Tomas Kaljevic</name>
+    </author>
+    <author>
+      <name>Yu Zhang</name>
     </author>
   </entry>
 </feed>
